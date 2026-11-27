@@ -8,9 +8,11 @@ class PhysicsObject:
         position: tuple[float, float],
         mass: float = 1.0,
         velocity: tuple[float, float] = (0, 0),
+        force_multiplyer = 1
     ):
         # Physical properties
         self.mass = mass
+        self.force_multiplyer = force_multiplyer
 
         # Motion properties
         self.position = pygame.Vector2(position)
@@ -23,7 +25,7 @@ class PhysicsObject:
 
     def apply_force(self, force: pygame.Vector2):
         """Apply a force to the object using F = ma."""
-        self.acceleration += force / self.mass
+        self.acceleration += (force / self.mass) * self.force_multiplyer
 
     def update(self, delta_time: float):
         """Update the object's physics."""
@@ -37,10 +39,13 @@ class PhysicsObject:
         # Reset acceleration after each physics update
         self.acceleration.update(0, 0)
 
-    def draw(self, screen: pygame.Surface):
+    def set_position(self, position: tuple[float, float]):
+        self.position = position
+    
+    def draw(self, targetSurface: pygame.Surface):
         """Draw the object."""
         pygame.draw.circle(
-            screen,
+            targetSurface,
             self.color,
             self.position,
             self.radius
