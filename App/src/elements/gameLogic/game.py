@@ -4,7 +4,7 @@ from .layout import Layout
 from .physics.collisionManager import collisionManager
 from .wall import Wall
 from .wallPoint import WallPoint
-from ..drawing.regocnizableShapes import RecognizedShape
+from ..drawing.regocnizableShapes import Color, RecognizedShape
 
 POSSIBLE_COLORS = (
     "RED",
@@ -33,14 +33,16 @@ class Game:
         self.physics_objects = [playerObject]
         self.collisions: list[tuple[Wall, list[WallPoint]]] = []
         self.drawnShapes : list[RecognizedShape] = []
+        self.currentDrawingColor: Color = (0, 0, 0)
         EventManager.onShapeRecognized.append(self.add_recognized_shape)
 
         self.is_running = True
         self.is_won = False
         self.is_lost = False
 
-    def update(self, delta_time: float):
+    def update(self, delta_time: float, currentDrawingColor: Color):
         """Coordinates a complete gameplay update."""
+        self.currentDrawingColor = currentDrawingColor
         if self.is_lost or self.is_won:
             return
         
@@ -79,6 +81,9 @@ class Game:
                 self.is_lost = True
 
     def add_recognized_shape(self, shape : RecognizedShape):
+        shape.color = self.currentDrawingColor
         self.drawnShapes.append(shape)
-        
+
+    def set_drawing_color(self, color: Color):
+        self.currentDrawingColor = color
 

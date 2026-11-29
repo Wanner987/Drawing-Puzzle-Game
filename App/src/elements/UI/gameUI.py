@@ -11,7 +11,7 @@ class gameUI:
         self.drawingSurface = DrawingSurface(self.UISurface, self.UISurface.get_size())
         self.conclusionFont = pygame.font.Font(None, 96)
 
-    def update(self, currentDrawingColor):
+    def update(self):
         self.drawingSurface.draw()
         self.game.player.draw(self.UISurface)
         # draw walls
@@ -22,7 +22,7 @@ class gameUI:
         # Draw recognized shapes
         if self.game.drawnShapes:
             for shape in self.game.drawnShapes:
-                shape.draw(self.UISurface, currentDrawingColor)
+                shape.draw(self.UISurface)
 
         # Win or loss
         if self.game.is_won or self.game.is_lost:

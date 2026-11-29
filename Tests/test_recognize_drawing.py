@@ -7,6 +7,7 @@ import pygame
 from elements.drawing.recognizeDrawing import recognizeDrawing
 from elements.drawing.regocnizableShapes import RecognizedShape
 from elements.eventManager import EventManager
+from elements.gameLogic.game import Game
 
 
 class RecognizeDrawingTests(unittest.TestCase):
@@ -79,9 +80,10 @@ class RecognizeDrawingTests(unittest.TestCase):
             center=(15, 10),
             bounds=(5, 10, 20, 0),
             direction=0,
+            color=(255, 0, 0),
         )
 
-        shape.draw(target_surface, (255, 0, 0), width=1)
+        shape.draw(target_surface, width=1)
 
         self.assertEqual(target_surface.get_at((15, 10)), (255, 0, 0, 255))
 
@@ -93,11 +95,29 @@ class RecognizeDrawingTests(unittest.TestCase):
             center=(15, 15),
             bounds=(10, 10, 10, 10),
             radius=5,
+            color=(0, 255, 0),
         )
 
-        shape.draw(target_surface, (0, 255, 0), width=1)
+        shape.draw(target_surface, width=1)
 
         self.assertEqual(target_surface.get_at((19, 15)), (0, 255, 0, 255))
+
+    def test_game_sets_recognized_shape_color_before_storing_it(self):
+        game = Game.__new__(Game)
+        game.currentDrawingColor = (0, 0, 255)
+        game.drawnShapes = []
+        shape = RecognizedShape(
+            kind="line",
+            points=((5, 10), (25, 10)),
+            center=(15, 10),
+            bounds=(5, 10, 20, 0),
+            direction=0,
+        )
+
+        game.add_recognized_shape(shape)
+
+        self.assertEqual(shape.color, (0, 0, 255))
+        self.assertEqual(game.drawnShapes, [shape])
 
 
 if __name__ == "__main__":
