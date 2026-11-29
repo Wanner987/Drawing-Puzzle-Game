@@ -1,11 +1,12 @@
 from ..wall import Wall
+from ..wallPoint import WallPoint
 from .physicsObject import PhysicsObject
 
 
 class collisionManager:
     def check_collision(
         self, player_object: PhysicsObject, wall: Wall
-    ) -> tuple[Wall, list[tuple[int, int]]] | None:
+    ) -> tuple[Wall, list[WallPoint]] | None:
         """Return the wall and each of its points touched by the player."""
         radius_squared = player_object.radius ** 2
         collided_points = [

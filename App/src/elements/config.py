@@ -1,4 +1,4 @@
 class Config:
     
-    FPS = 25
+    FPS = 60
     SCREEN_SIZE = (850, 700)

@@ -59,7 +59,7 @@ class Wall:
         for wall_point in self.wallPoints:
             pygame.draw.circle(
                 targetSurface,
-                (0, 0, 0),
+                wall_point.color,
                 wall_point.position,
                 round(wall_point.radius),
             )

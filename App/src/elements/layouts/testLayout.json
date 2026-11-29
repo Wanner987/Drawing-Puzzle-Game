@@ -1,7 +1,7 @@
 {
     "player" : {
         "start position" : [500, 500],
-        "start color" : "RED"
+        "start color" : "BLACK"
     },
     "walls" : [
         {

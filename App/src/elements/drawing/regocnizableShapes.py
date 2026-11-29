@@ -1,0 +1,48 @@
+from dataclasses import dataclass
+from typing import Literal
+
+import pygame
+
+Point = tuple[float, float]
+Bounds = tuple[float, float, float, float]
+ShapeKind = Literal["line", "u", "circle"]
+# Degrees in screen coordinates: 0 is right and 90 is down.
+Direction = float
+
+
+@dataclass(frozen=True)
+class RecognizedShape:
+    kind: ShapeKind
+    points: tuple[Point, ...]
+    center: Point
+    bounds: Bounds
+    direction: Direction | None = None
+    radius: float | None = None
+
+    def draw(
+        self,
+        target_surface: pygame.Surface,
+        color: tuple[int, int, int] = (0, 0, 0),
+        width: int = 5,
+    ) -> pygame.Rect:
+        if width < 1:
+            raise ValueError("width must be at least 1")
+
+        if self.kind == "circle":
+            if self.radius is None or self.radius <= 0:
+                raise ValueError("A circle must have a positive radius")
+            return pygame.draw.circle(
+                target_surface,
+                color,
+                (round(self.center[0]), round(self.center[1])),
+                max(1, round(self.radius)),
+                width,
+            )
+
+        if self.kind not in ("line", "u"):
+            raise ValueError(f"Unsupported shape kind: {self.kind}")
+        if len(self.points) < 2:
+            raise ValueError("A line or U-shape must have at least two points")
+
+        points = [(round(x), round(y)) for x, y in self.points]
+        return pygame.draw.lines(target_surface, color, False, points, width)

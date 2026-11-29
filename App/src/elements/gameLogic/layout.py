@@ -12,6 +12,7 @@ POSSIBLE_COLORS = (
     "PURPLE",
     "ORANGE",
     "GREEN",
+    "BLACK",
 )
 
 class Layout:

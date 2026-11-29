@@ -2,6 +2,7 @@ import pygame
 from .scene import Scene
 from ..drawing.drawing import Drawing
 from ..eventManager import EventManager
+from ..drawing.regocnizableShapes import RecognizedShape
 
 class TestScene(Scene):
     def __init__(self, screen: pygame.Surface, name: str = "TestScene"):
@@ -20,7 +21,7 @@ class TestScene(Scene):
     def exit(self):
         EventManager.onShapeRecognized.remove(self.changeBackground)
 
-    def changeBackground(self, shape : str):
+    def changeBackground(self, shape: RecognizedShape):
         colors = {
         "line-up": (173, 216, 230),     # Light blue
         "line-down": (0, 0, 139),       # Dark blue
@@ -32,7 +33,12 @@ class TestScene(Scene):
         "u-right": (255, 255, 255),
     }
 
-        color = colors.get(shape.lower())
+        color = None
+        if shape.direction is not None:
+            cardinal_directions = ("right", "down", "left", "up")
+            direction_index = int((shape.direction % 360 + 45) // 90) % 4
+            shape_name = f"{shape.kind}-{cardinal_directions[direction_index]}"
+            color = colors.get(shape_name)
 
         if color is not None:
             self.SCREEN.fill(color)

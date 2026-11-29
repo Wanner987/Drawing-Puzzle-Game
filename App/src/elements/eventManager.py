@@ -1,3 +1,8 @@
+from collections.abc import Callable
+
+from .drawing.regocnizableShapes import RecognizedShape
+
+
 class EventManager:
     
     onQuitGame : list = []
@@ -15,11 +20,11 @@ class EventManager:
             for function in cls.onSceneChange:
                 function(currentScene, nextScene)
     
-    onShapeRecognized : list = []
+    onShapeRecognized: list[Callable[[RecognizedShape], None]] = []
+
     @classmethod
-    def shapeRecognized(cls, shape : str):
-        if len(cls.onShapeRecognized) > 0:
-            for func in cls.onShapeRecognized:
-                func(shape)
+    def shapeRecognized(cls, shape: RecognizedShape) -> None:
+        for callback in cls.onShapeRecognized:
+            callback(shape)
 
     # 

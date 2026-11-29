@@ -1,14 +1,15 @@
+import math
 import pygame
 from .scene import Scene
 from ..config import Config
 from ..gameLogic.physics.physicsObject import PhysicsObject
 from ..drawing.drawing import Drawing
 from ..eventManager import EventManager
-from ..drawing.drawingSurface import DrawingSurface
 
 from ..gameLogic.game import Game
 from ..UI.gameUI import gameUI
 from ..gameLogic.layout import Layout
+from ..drawing.regocnizableShapes import RecognizedShape
 
 class TestPuzzle(Scene):
     def __init__(self, screen, name = "default"):
@@ -16,45 +17,33 @@ class TestPuzzle(Scene):
 
     def enter(self):
         self.SCREEN.fill("white")
-        self.drawingSurface = DrawingSurface(self.SCREEN, (500,500), (100, 100))
-        self.drawing = Drawing(self.drawingSurface, 10)
         self.physicsObject = PhysicsObject((0, 0), 1, (0,0), 100)
         EventManager.onShapeRecognized.append(self.moveObject)
 
         self.layout = Layout("testLayout.json")
         self.game = Game(self.physicsObject, self.layout)
-        self.UI = gameUI(self.game)
+        self.UI = gameUI(self.game, self.SCREEN)
+        self.drawingSurface = self.UI.drawingSurface
+        self.drawing = Drawing(self.drawingSurface, 5)
 
     def update(self, delta=0):
         self.SCREEN.fill((255, 255, 255))
-        self.drawingSurface.draw()
-        self.drawingSurface.outline()
         for event in pygame.event.get():
             self.drawing.drawUpdate(event)
         
         self.game.update(delta)
-        self.UI.update(self.SCREEN)
+        self.UI.update(self.drawing.color)
 
         
 
     def exit(self):
         EventManager.onShapeRecognized.remove(self.moveObject)
 
-    def moveObject(self, shape : str):
-        physicsObject = self.physicsObject
-        movement = {
-            "line-up": lambda: physicsObject.apply_force(pygame.Vector2(0.0, -10.0)),     
-            "line-down": lambda: physicsObject.apply_force(pygame.Vector2(0.0, 10.0)),       
-            "line-left": lambda: physicsObject.apply_force(pygame.Vector2(-10.0, 0.0)),      
-            "line-right": lambda: physicsObject.apply_force(pygame.Vector2(10.0, 0.0)),  
-            "u-up": None,       
-            "u-down": None,          
-            "u-left": None,    
-            "u-right": None,   
-        }
+    def moveObject(self, shape: RecognizedShape):
+        if shape.kind != "line" or shape.direction is None:
+            return
 
-        movement = movement.get(shape.lower())
-
-        if movement is not None:
-            self.drawingSurface.clear()
-            movement()
+        angle = math.radians(shape.direction)
+        force = pygame.Vector2(math.cos(angle), math.sin(angle)) * 10
+        self.drawingSurface.clear()
+        self.physicsObject.apply_force(force)

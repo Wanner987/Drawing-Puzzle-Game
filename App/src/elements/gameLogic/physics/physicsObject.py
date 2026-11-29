@@ -41,6 +41,9 @@ class PhysicsObject:
 
     def set_position(self, position: tuple[float, float]):
         self.position = position
+
+    def set_color(self, color : str):
+        self.color = color
     
     def draw(self, targetSurface: pygame.Surface):
         """Draw the object."""

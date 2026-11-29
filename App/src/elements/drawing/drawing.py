@@ -58,9 +58,9 @@ class Drawing:
         pygame.draw.circle(self.surface, self.color, draw_position, self.penSize)
 
     def end_draw(self):
-        if not self._is_recognizing:
+        if not self._is_recognizing or len(self._drawPoints) < 2:
             return
         
         recognizer = recognizeDrawing()
-        resample = recognizer.resample_points(self._drawPoints)
-        recognizer.recognize(resample)
+        recognizer.recognize(self._drawPoints)
+        self.drawingSurface.clear()
