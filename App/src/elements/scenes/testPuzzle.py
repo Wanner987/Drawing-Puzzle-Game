@@ -1,16 +1,19 @@
-import math
 import pygame
 from .scene import Scene
 from ..config import Config
 from ..gameLogic.physics.physicsObject import PhysicsObject
 from ..drawing.drawing import Drawing
+from ..drawing.recognizeDrawing import recognizeDrawing
 from ..eventManager import EventManager
 
 from ..gameLogic.game import Game
 from ..UI.gameUI import gameUI
 from ..UI.screenElementManager import ScreenElementManager
 from ..gameLogic.layout import Layout
-from ..drawing.regocnizableShapes import RecognizedShape
+from ..drawing.regocnizableShapes import (
+    MAX_SHAPE_TRANSPARENCY,
+    RecognizedShape,
+)
 
 ButtonElements = {
     "Change to RED Button": {
@@ -73,19 +76,50 @@ ButtonElements = {
 
 
 class TestPuzzle(Scene):
+    AIR_RESISTANCE = 0.5
+    PATH_POINT_COUNT = 32
+    PATH_POINT_HOLD_UPDATES = 5
+    PATH_ACCELERATION = 50
+    PATH_DIRECTION_CHANGE_MULTIPLIER = 5.0
+    CIRCLE_PULL_ACCELERATION = 50
+    GREEN_SHAPE_ACCELERATION = 2500
+    PURPLE_SHAPE_GRAVITY = 100
+    DRAWN_SHAPE_STROKE_WIDTH = 5
+    NON_BLACK_SHAPE_DURATION_MULTIPLIER = 3
+
     def __init__(self, screen, name = "default"):
         super().__init__(screen, name)
 
     def enter(self):
         self.SCREEN.fill("white")
-        self.physicsObject = PhysicsObject((0, 0), 1, (0,0), 100)
+        self.physicsObject = PhysicsObject(
+            (0, 0),
+            1,
+            (0, 0),
+            100,
+            air_resistance=self.AIR_RESISTANCE,
+        )
         EventManager.onShapeRecognized.append(self.moveObject)
 
         self.layout = Layout("testLayout.json")
-        self.game = Game(self.physicsObject, self.layout)
-        self.UI = gameUI(self.game, self.SCREEN)
+        self.game = Game(
+            self.physicsObject,
+            self.layout,
+            world_size=Config.SCREEN_SIZE,
+            green_shape_acceleration=self.GREEN_SHAPE_ACCELERATION,
+            purple_shape_gravity=self.PURPLE_SHAPE_GRAVITY,
+            drawn_shape_stroke_width=self.DRAWN_SHAPE_STROKE_WIDTH,
+        )
+        self.UI = gameUI(
+            self.game,
+            self.SCREEN,
+            non_black_shape_duration_multiplier=(
+                self.NON_BLACK_SHAPE_DURATION_MULTIPLIER
+            ),
+        )
         self.drawingSurface = self.UI.drawingSurface
         self.drawing = Drawing(self.drawingSurface, 5)
+        self.pathPointResampler = recognizeDrawing()
         self.screenElementManager = ScreenElementManager(
             self.SCREEN,
             ButtonElements,
@@ -107,13 +141,33 @@ class TestPuzzle(Scene):
         EventManager.onShapeRecognized.remove(self.moveObject)
 
     def moveObject(self, shape: RecognizedShape):
-        if shape.kind != "line" or shape.direction is None:
+        if self.drawing.color != (0, 0, 0):
             return
 
-        angle = math.radians(shape.direction)
-        force = pygame.Vector2(math.cos(angle), math.sin(angle)) * 10
+        if shape.kind == "circle":
+            self.physicsObject.clear_path()
+            self.physicsObject.add_gravity_well(
+                shape.center,
+                acceleration=self.CIRCLE_PULL_ACCELERATION,
+                duration_updates=MAX_SHAPE_TRANSPARENCY,
+            )
+        elif shape.points:
+            path = self.pathPointResampler.resample_points(
+                shape.points,
+                n=self.PATH_POINT_COUNT,
+            )
+            self.physicsObject.follow_along_path(
+                path,
+                acceleration=self.PATH_ACCELERATION,
+                updates_per_point=self.PATH_POINT_HOLD_UPDATES,
+                direction_change_multiplier=(
+                    self.PATH_DIRECTION_CHANGE_MULTIPLIER
+                ),
+            )
+        else:
+            return
+
         self.drawingSurface.clear()
-        self.physicsObject.apply_force(force)
 
     def set_drawing_color(self, color: str):
         self.drawing.color = tuple(pygame.Color(color)[:3])

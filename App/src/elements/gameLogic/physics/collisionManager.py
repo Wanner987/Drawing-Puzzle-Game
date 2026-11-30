@@ -10,7 +10,7 @@ class collisionManager:
         """Return the wall and each of its points touched by the player."""
         radius_squared = player_object.radius ** 2
         collided_points = [
-            wall_point.position
+            wall_point
             for wall_point in wall.wallPoints
             if (
                 (player_object.position.x - wall_point.position[0]) ** 2

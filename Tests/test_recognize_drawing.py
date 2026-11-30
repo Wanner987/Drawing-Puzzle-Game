@@ -1,5 +1,6 @@
 import math
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pygame
@@ -7,12 +8,15 @@ import pygame
 from elements.drawing.recognizeDrawing import recognizeDrawing
 from elements.drawing.regocnizableShapes import RecognizedShape
 from elements.eventManager import EventManager
+from elements.UI.gameUI import gameUI
 from elements.gameLogic.game import Game
+from elements.gameLogic.wallPoint import WallPoint
 
 
 class RecognizeDrawingTests(unittest.TestCase):
     def setUp(self):
         self.recognizer = recognizeDrawing()
+        pygame.font.init()
 
     def recognize_with_events(self, points):
         recognized = []
@@ -102,6 +106,59 @@ class RecognizeDrawingTests(unittest.TestCase):
 
         self.assertEqual(target_surface.get_at((19, 15)), (0, 255, 0, 255))
 
+    def test_game_ui_fades_only_recognized_shapes_independently(self):
+        class DrawObject:
+            def __init__(self, position, color):
+                self.position = position
+                self.color = color
+
+            def draw(self, target_surface):
+                pygame.draw.circle(target_surface, self.color, self.position, 2)
+
+        shape_one = RecognizedShape(
+            kind="line",
+            points=((10, 10), (20, 10)),
+            center=(15, 10),
+            bounds=(10, 10, 10, 0),
+            color=(0, 0, 0),
+        )
+        shape_two = RecognizedShape(
+            kind="line",
+            points=((10, 20), (20, 20)),
+            center=(15, 20),
+            bounds=(10, 20, 10, 0),
+            color=(0, 0, 255),
+            transparency=10,
+        )
+        game = SimpleNamespace(
+            player=DrawObject((5, 5), (0, 255, 0)),
+            layout=SimpleNamespace(walls=[]),
+            goal=DrawObject((25, 25), (255, 255, 0)),
+            drawnShapes=[shape_one, shape_two],
+            is_won=False,
+            is_lost=False,
+        )
+        ui = gameUI(game, pygame.Surface((30, 30)))
+
+        ui.update()
+
+        self.assertEqual(ui.UISurface.get_at((15, 10)).a, 254)
+        self.assertEqual(ui.UISurface.get_at((15, 20)).a, 245)
+        self.assertEqual(ui.UISurface.get_at((5, 5)).a, 255)
+        self.assertEqual(ui.UISurface.get_at((25, 25)).a, 255)
+        self.assertEqual(shape_one.transparency, 1)
+        self.assertAlmostEqual(shape_two.transparency, 10 + 1 / 3)
+
+        ui.update()
+        ui.update()
+
+        self.assertEqual(ui.UISurface.get_at((15, 10)).a, 252)
+        self.assertEqual(ui.UISurface.get_at((15, 20)).a, 244)
+        self.assertEqual(ui.UISurface.get_at((5, 5)).a, 255)
+        self.assertEqual(ui.UISurface.get_at((25, 25)).a, 255)
+        self.assertEqual(shape_one.transparency, 3)
+        self.assertAlmostEqual(shape_two.transparency, 11)
+
     def test_game_sets_recognized_shape_color_before_storing_it(self):
         game = Game.__new__(Game)
         game.currentDrawingColor = (0, 0, 255)
@@ -118,6 +175,36 @@ class RecognizeDrawingTests(unittest.TestCase):
 
         self.assertEqual(shape.color, (0, 0, 255))
         self.assertEqual(game.drawnShapes, [shape])
+
+    def test_game_circle_recolors_wall_points_inside_its_radius(self):
+        inside_point = WallPoint((15, 10), "RED", 5)
+        boundary_point = WallPoint((20, 10), "RED", 5)
+        outside_point = WallPoint((21, 10), "RED", 5)
+        game = Game.__new__(Game)
+        game.currentDrawingColor = (0, 0, 255)
+        game.drawnShapes = []
+        game.layout = SimpleNamespace(
+            walls=[
+                SimpleNamespace(
+                    wallPoints=[inside_point, boundary_point, outside_point]
+                )
+            ]
+        )
+        circle = RecognizedShape(
+            kind="circle",
+            points=(),
+            center=(10, 10),
+            bounds=(0, 0, 20, 20),
+            radius=10,
+        )
+
+        game.add_recognized_shape(circle)
+
+        self.assertEqual(inside_point.color, (0, 0, 255))
+        self.assertEqual(boundary_point.color, (0, 0, 255))
+        self.assertEqual(outside_point.color, "RED")
+        self.assertEqual(circle.color, (0, 0, 255))
+        self.assertEqual(game.drawnShapes, [circle])
 
 
 if __name__ == "__main__":

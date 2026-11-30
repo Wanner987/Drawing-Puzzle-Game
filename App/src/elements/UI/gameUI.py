@@ -1,17 +1,41 @@
 from ..gameLogic.game import Game
 from ..drawing.drawingSurface import DrawingSurface
 from ..drawing.drawing import Drawing
+from ..drawing.regocnizableShapes import (
+    MAX_SHAPE_TRANSPARENCY,
+    NON_BLACK_SHAPE_DURATION_MULTIPLIER,
+)
 import pygame
 
 class gameUI:
-    def __init__(self, game : Game, screen: pygame.Surface):
+    def __init__(
+        self,
+        game: Game,
+        screen: pygame.Surface,
+        non_black_shape_duration_multiplier: int = (
+            NON_BLACK_SHAPE_DURATION_MULTIPLIER
+        ),
+    ):
+        if (
+            not isinstance(non_black_shape_duration_multiplier, int)
+            or non_black_shape_duration_multiplier < 1
+        ):
+            raise ValueError(
+                "non_black_shape_duration_multiplier must be a positive integer"
+            )
+
         self.game = game
         self.screen = screen
+        self.non_black_shape_duration_multiplier = (
+            non_black_shape_duration_multiplier
+        )
         self.UISurface = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+        self.shapeSurface = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
         self.drawingSurface = DrawingSurface(self.UISurface, self.UISurface.get_size())
         self.conclusionFont = pygame.font.Font(None, 96)
 
     def update(self):
+        self.UISurface.fill((0, 0, 0, 0))
         self.drawingSurface.draw()
         self.game.player.draw(self.UISurface)
         # draw walls
@@ -22,7 +46,21 @@ class gameUI:
         # Draw recognized shapes
         if self.game.drawnShapes:
             for shape in self.game.drawnShapes:
-                shape.draw(self.UISurface)
+                self.shapeSurface.fill((0, 0, 0, 0))
+                duration_multiplier = (
+                    1
+                    if shape.color == (0, 0, 0)
+                    else self.non_black_shape_duration_multiplier
+                )
+                shape.transparency = min(
+                    shape.transparency + 1 / duration_multiplier,
+                    MAX_SHAPE_TRANSPARENCY,
+                )
+                shape.draw(self.shapeSurface)
+                self.shapeSurface.set_alpha(
+                    round(MAX_SHAPE_TRANSPARENCY - shape.transparency)
+                )
+                self.UISurface.blit(self.shapeSurface, (0, 0))
 
         # Win or loss
         if self.game.is_won or self.game.is_lost:

@@ -9,6 +9,8 @@ Color = tuple[int, int, int]
 ShapeKind = Literal["line", "u", "circle"]
 # Degrees in screen coordinates: 0 is right and 90 is down.
 Direction = float
+MAX_SHAPE_TRANSPARENCY = 255
+NON_BLACK_SHAPE_DURATION_MULTIPLIER = 3
 
 
 @dataclass
@@ -20,6 +22,7 @@ class RecognizedShape:
     direction: Direction | None = None
     radius: float | None = None
     color: Color | None = None
+    transparency: float = 0
 
     def draw(
         self,
