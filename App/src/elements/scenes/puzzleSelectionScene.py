@@ -38,6 +38,15 @@ def create_image_elements():
             "hovering": highlight,
             "clicked": lambda scene: EventManager.changeScene(scene, "firstPuzzle"),
         },
+        "Gravity Puzzle Button": {
+            "ButtonType" : "ImageButton",
+            "surface": font.render("Puzzle 2", True, "white"),
+            "position": (40, 40),
+            "scale": 1,
+            "can click": True,
+            "hovering": highlight,
+            "clicked": lambda scene: EventManager.changeScene(scene, "gravityPuzzle"),
+        },
     }
 
 

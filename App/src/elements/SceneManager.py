@@ -10,6 +10,7 @@ from elements.scenes.testPuzzle import TestPuzzle
 from elements.scenes.puzzleSelectionScene import PuzzleSelection
 
 from elements.scenes.puzzles.puzzle1Scene import FirstPuzzle
+from elements.scenes.puzzles.gravityPuzzleScene import GravityPuzzle
 
 
 class SceneManager:
@@ -22,7 +23,8 @@ class SceneManager:
             TestScene(self.SCREEN, "testScene"),
             TestPuzzle(self.SCREEN, "testPuzzle"),
             PuzzleSelection(self.SCREEN, "puzzleSelection"),
-            FirstPuzzle(self.SCREEN, "firstPuzzle")
+            FirstPuzzle(self.SCREEN, "firstPuzzle"),
+            GravityPuzzle(self.SCREEN, "gravityPuzzle")
         ]
 
         # Dict with SceneName : SceneObject
