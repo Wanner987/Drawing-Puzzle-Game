@@ -1,0 +1,25 @@
+{
+    "player" : {
+        "start position" : [100, 100],
+        "start color" : "BLACK"
+    },
+    "walls" : [
+        {
+            "color" : "RED",
+            "points" : [
+                [500, 200],
+                [500, 700]
+            ]
+        },
+        {
+            "color" : "RED",
+            "points" : [
+                [700, 0],
+                [700, 700]
+            ]
+        }
+    ],
+    "goal" : {
+        "position" : [600, 600]
+    }
+}

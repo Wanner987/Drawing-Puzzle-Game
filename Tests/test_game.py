@@ -216,6 +216,22 @@ class GameShapeInteractionTests(unittest.TestCase):
 
         self.assertEqual(physics_object.velocity, pygame.Vector2(10, 0))
 
+    def test_blue_wall_bounce_clears_active_follow_path(self):
+        physics_object = PhysicsObject((5, 0), velocity=(-10, 0))
+        physics_object.radius = 5
+        physics_object.follow_along_path(
+            [(5, 0), (20, 0), (30, 0)],
+            acceleration=10,
+        )
+        wall_point = WallPoint((0, 0), (0, 0, 255), 5)
+        wall = SimpleNamespace(wallPoints=[wall_point])
+        game = self.make_game([physics_object], walls=[wall])
+
+        game.physics_update(0)
+
+        self.assertEqual(physics_object.velocity, pygame.Vector2(10, 0))
+        self.assertEqual(physics_object._path, [])
+
     def test_recolored_blue_wall_point_bounces_physics_object(self):
         physics_object = PhysicsObject((5, 0), velocity=(-10, 0))
         physics_object.radius = 5

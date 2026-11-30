@@ -129,6 +129,22 @@ class TestPuzzle(Scene):
     def update(self, delta=0):
         self.SCREEN.fill((255, 255, 255))
         for event in pygame.event.get():
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                self.restart_level()
+                return
+
+            if self.game.is_won or self.game.is_lost:
+                restart_button = self.UI.restart_button_rect
+                if (
+                    event.type == pygame.MOUSEBUTTONDOWN
+                    and event.button == 1
+                    and restart_button is not None
+                    and restart_button.collidepoint(event.pos)
+                ):
+                    self.restart_level()
+                    return
+                continue
+
             self.drawing.drawUpdate(event)
         
         self.game.update(delta, self.drawing.color)
@@ -139,6 +155,10 @@ class TestPuzzle(Scene):
 
     def exit(self):
         EventManager.onShapeRecognized.remove(self.moveObject)
+        EventManager.onShapeRecognized.remove(self.game.add_recognized_shape)
+
+    def restart_level(self):
+        EventManager.changeScene(self, self.NAME)
 
     def moveObject(self, shape: RecognizedShape):
         if self.drawing.color != (0, 0, 0):

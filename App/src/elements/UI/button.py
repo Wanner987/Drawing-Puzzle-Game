@@ -13,6 +13,7 @@ class Button:
         self.color = pygame.Color(color)
         self.screen = screen
         self.collisionBox : pygame.Rect = pygame.Rect(x, y, width, height)
+        self.is_hovering_callback = None
 
     def display(self):
         pygame.draw.rect(self.screen, self.color, self.collisionBox)
@@ -23,7 +24,10 @@ class Button:
         collisionBox = self.collisionBox
         
         if collisionBox.x <= mouseX <= collisionBox.x + collisionBox.width and collisionBox.y <= mouseY <= collisionBox.y + collisionBox.height:
+            if self.is_hovering_callback is not None:
+                self.is_hovering_callback()
             return True
+        return False
 
     def is_clicked(self):
         if self.is_hovering() and pygame.mouse.get_pressed()[0]:
@@ -46,6 +50,7 @@ class ImageButton(Button):
         self.coords = (x, y)
         self.screen = screen
         self.scale = scale
+        self.is_hovering_callback = None
 
         # get dimentions of image and scale it 
         # This assumes the image is properly cropped // the resolution matches the image

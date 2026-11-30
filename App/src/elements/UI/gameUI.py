@@ -33,6 +33,8 @@ class gameUI:
         self.shapeSurface = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
         self.drawingSurface = DrawingSurface(self.UISurface, self.UISurface.get_size())
         self.conclusionFont = pygame.font.Font(None, 96)
+        self.restartFont = pygame.font.Font(None, 40)
+        self.restart_button_rect: pygame.Rect | None = None
 
     def update(self):
         self.UISurface.fill((0, 0, 0, 0))
@@ -74,3 +76,23 @@ class gameUI:
         text = self.conclusionFont.render(message, True, color)
         textRect = text.get_rect(center=self.UISurface.get_rect().center)
         self.UISurface.blit(text, textRect)
+
+        restart_text = self.restartFont.render("Restart", True, "white")
+        restart_text_rect = restart_text.get_rect(
+            center=(textRect.centerx, textRect.bottom + 42)
+        )
+        self.restart_button_rect = restart_text_rect.inflate(32, 18)
+        pygame.draw.rect(
+            self.UISurface,
+            (40, 40, 40),
+            self.restart_button_rect,
+            border_radius=6,
+        )
+        pygame.draw.rect(
+            self.UISurface,
+            "white",
+            self.restart_button_rect,
+            width=2,
+            border_radius=6,
+        )
+        self.UISurface.blit(restart_text, restart_text_rect)

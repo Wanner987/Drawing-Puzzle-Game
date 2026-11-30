@@ -1,22 +1,41 @@
 import pygame
 from .scene import Scene
-from elements.button import ImageButton
+from ..UI.button import ImageButton
+from ..UI.screenElementManager import ScreenElementManager
 from ..eventManager import EventManager
 
+def highlight(button: ImageButton):
+    pygame.draw.rect(button.screen, "red", button.collisionBox, width=2)
+
+def create_image_elements():
+    font = pygame.font.SysFont("Calibri", 25, True, False)
+    return {
+        # Positions are percentage based and centered on each element.
+        "Start Button": {
+            "ButtonType" : "ImageButton",
+            "image": "App/src/assets/StartButtonPlaceholder.png",
+            "position": (50, 50),
+            "scale": 2,
+            "can click": True,
+            "hovering": highlight,
+            "clicked": lambda scene: EventManager.changeScene(scene, "puzzleSelection"),
+        },
+    }
+
 class StartingScreen(Scene):
-    def __init__(self, screen: pygame.Surface, name: str = "StartingScreen"):
+    def __init__(self, screen: pygame.Surface, name: str = "startingScreen"):
         super().__init__(screen, name)
 
     def enter(self):
-        screen = self.SCREEN
-        self.button = ImageButton(100, 100, pygame.image.load('App/src/assets/StartButtonPlaceholder.png'), self.SCREEN, 8)
-        
-        screen.fill("blue")
-        self.button.display()
+        self.SCREEN.fill("blue")
+        self.menu_element_manager = ScreenElementManager(
+            self.SCREEN, 
+            create_image_elements())
+        self.menu_element_manager.enter()
 
     def update(self, delta=0):
-        if self.button.is_clicked():
-            EventManager.changeScene(self, "testScene")
+        self.SCREEN.fill("blue")
+        self.menu_element_manager.update(self)
 
     def exit(self):
-        pass
+        self.SCREEN.fill("blue")

@@ -265,7 +265,8 @@ class Game:
                 -physics_object.velocity.y,
             )
         if normal != (0, 0):
-            physics_object.bounce(normal)
+            if physics_object.bounce(normal):
+                physics_object.clear_path()
 
     def add_recognized_shape(self, shape : RecognizedShape):
         shape.color = self.currentDrawingColor

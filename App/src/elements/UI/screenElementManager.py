@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 import pygame
 
-from ..button import Button, ImageButton
+from .button import Button, ImageButton
 from ..scenes.scene import Scene
 
 ButtonType = Literal["Color", "ImageButton"]

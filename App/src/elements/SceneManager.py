@@ -7,6 +7,9 @@ from collections import deque
 from elements.scenes.startingScreen import StartingScreen
 from elements.scenes.testScene import TestScene
 from elements.scenes.testPuzzle import TestPuzzle
+from elements.scenes.puzzleSelectionScene import PuzzleSelection
+
+from elements.scenes.puzzles.puzzle1Scene import FirstPuzzle
 
 
 class SceneManager:
@@ -17,7 +20,9 @@ class SceneManager:
         self.all_scenes = [
             StartingScreen(self.SCREEN, "startingScreen"),
             TestScene(self.SCREEN, "testScene"),
-            TestPuzzle(self.SCREEN, "testPuzzle")
+            TestPuzzle(self.SCREEN, "testPuzzle"),
+            PuzzleSelection(self.SCREEN, "puzzleSelection"),
+            FirstPuzzle(self.SCREEN, "firstPuzzle")
         ]
 
         # Dict with SceneName : SceneObject

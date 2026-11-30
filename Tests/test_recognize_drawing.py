@@ -159,6 +159,15 @@ class RecognizeDrawingTests(unittest.TestCase):
         self.assertEqual(shape_one.transparency, 3)
         self.assertAlmostEqual(shape_two.transparency, 11)
 
+    def test_game_conclusion_draws_restart_button_below_result(self):
+        game = SimpleNamespace(is_won=True, is_lost=False)
+        ui = gameUI(game, pygame.Surface((300, 300)))
+
+        ui.game_conclusion()
+
+        self.assertIsNotNone(ui.restart_button_rect)
+        self.assertGreater(ui.restart_button_rect.top, 150)
+
     def test_game_sets_recognized_shape_color_before_storing_it(self):
         game = Game.__new__(Game)
         game.currentDrawingColor = (0, 0, 255)

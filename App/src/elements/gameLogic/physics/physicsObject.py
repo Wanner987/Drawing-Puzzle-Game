@@ -91,7 +91,7 @@ class PhysicsObject:
             self.radius
         )
 
-    def bounce(self, normal: pygame.Vector2):
+    def bounce(self, normal: pygame.Vector2) -> bool:
         """Reflect velocity from a surface normal when moving into it."""
         normal = pygame.Vector2(normal)
         if normal.length_squared() == 0:
@@ -101,6 +101,8 @@ class PhysicsObject:
         velocity_along_normal = self.velocity.dot(normal)
         if velocity_along_normal < 0:
             self.velocity -= 2 * velocity_along_normal * normal
+            return True
+        return False
 
     def boost(self, boostAmount: float):
         """Scale velocity by a non-negative boost factor."""

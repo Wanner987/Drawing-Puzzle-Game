@@ -1,6 +1,10 @@
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+
+import pygame
+
+from elements.eventManager import EventManager
 
 from elements.drawing.regocnizableShapes import MAX_SHAPE_TRANSPARENCY
 from elements.scenes.testPuzzle import TestPuzzle
@@ -70,6 +74,55 @@ class TestPuzzleMoveObjectTests(unittest.TestCase):
 
         self.puzzle.physicsObject.follow_along_path.assert_not_called()
         self.puzzle.drawingSurface.clear.assert_not_called()
+
+
+class TestPuzzleRestartTests(unittest.TestCase):
+    def make_puzzle(self, is_won=False, is_lost=False):
+        puzzle = TestPuzzle.__new__(TestPuzzle)
+        puzzle.SCREEN = pygame.Surface((100, 100))
+        puzzle.NAME = "testPuzzle"
+        puzzle.game = SimpleNamespace(is_won=is_won, is_lost=is_lost)
+        puzzle.UI = SimpleNamespace(
+            restart_button_rect=pygame.Rect(20, 20, 60, 30)
+        )
+        puzzle.drawing = SimpleNamespace(
+            color=(0, 0, 0),
+            drawUpdate=Mock(),
+        )
+        puzzle.screenElementManager = SimpleNamespace(update=Mock())
+        return puzzle
+
+    def test_r_key_restarts_the_current_level(self):
+        puzzle = self.make_puzzle()
+        key_event = pygame.event.Event(
+            pygame.KEYDOWN,
+            key=pygame.K_r,
+        )
+
+        with (
+            patch("elements.scenes.testPuzzle.pygame.event.get", return_value=[key_event]),
+            patch.object(EventManager, "changeScene") as change_scene,
+        ):
+            puzzle.update()
+
+        change_scene.assert_called_once_with(puzzle, "testPuzzle")
+
+    def test_restart_button_restarts_after_game_conclusion(self):
+        puzzle = self.make_puzzle(is_lost=True)
+        click_event = pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN,
+            button=1,
+            pos=(30, 30),
+        )
+
+        with (
+            patch("elements.scenes.testPuzzle.pygame.event.get", return_value=[click_event]),
+            patch.object(EventManager, "changeScene") as change_scene,
+        ):
+            puzzle.update()
+
+        change_scene.assert_called_once_with(puzzle, "testPuzzle")
+        puzzle.drawing.drawUpdate.assert_not_called()
 
 
 if __name__ == "__main__":

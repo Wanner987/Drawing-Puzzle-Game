@@ -6,7 +6,7 @@ SCREEN_SIZE = Config.SCREEN_SIZE
 FPS = Config.FPS
 WINDOW_NAME = "Drawing Puzzle Game"
 # START_SCREEN = "startingScreen"
-START_SCREEN = "testPuzzle"
+START_SCREEN = "startingScreen"
 
 pygame.init()
 screen = pygame.display.set_mode(SCREEN_SIZE)
