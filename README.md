@@ -7,7 +7,7 @@ Drawing Puzzle Game (name will be refined later) is a game where players solve p
 ## Documentation
 
 See Docs folder for all documentation
-
+See App folder for codebase
 
 ## Running the game
 
