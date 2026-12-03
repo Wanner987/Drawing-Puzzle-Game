@@ -2,7 +2,8 @@
 
 Drawing Puzzle Game (name will be refined later) is a game where players solve puzzles using drawing.
 
-[Canvas page for ASE420: ](https://nku.instructure.com/courses/91834/pages/individual-project-page-of-tanner-andrews)
+[Canvas page for ASE420](https://nku.instructure.com/courses/91834/pages/individual-project-page-of-tanner-andrews)
+[Github page](https://wanner987.github.io/Drawing-Puzzle-Game/)
 
 ## Documentation
 
