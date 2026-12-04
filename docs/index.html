@@ -1,17 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A playful physics puzzle game where your drawings become the solution.">
+    <meta name="theme-color" content="#f8f6f1">
+    <title>Drawing Puzzle — Make a line. Move a world.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <nav class="nav wrap" aria-label="Main navigation">
+            <a class="brand" href="#top" aria-label="Drawing Puzzle home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Drawing Puzzle
+            </a>
+            <!-- <div class="nav-links">
+                <a href="#about">The idea</a>
+                <a href="#screenshots">Screenshots</a>
+                <a class="nav-cta" href="https://github.com/Wanner987/Drawing-Puzzle-Game" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            </div> -->
+        </nav>
+    </header>
 
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title></title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
-    </head>
-    <body>
-        <h1>Hello There</h1>
-        
-        <script src="" async defer></script>
-    </body>
+    <main>
+        <!-- <section class="hero">
+            <div class="hero-grid wrap">
+                <div>
+                    <p class="eyebrow">A little physics. A lot of imagination.</p>
+                    <h1>Make a line.<br>Move a <span>world.</span></h1>
+                    <p class="hero-copy">A puzzle game where your drawings become part of the level. Sketch a path, shape the physics, and help the ball find its way.</p>
+                    <div class="actions">
+                        <a class="button" href="#about">Explore the game <span class="button-arrow" aria-hidden="true">↓</span></a>
+                        <a class="button button-secondary" href="https://github.com/Wanner987/Drawing-Puzzle-Game" target="_blank" rel="noopener noreferrer">See the project <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <img class="hero-image" src="Presentations/Demo2.png" alt="Gameplay screenshot showing a drawn path guiding the ball around red walls">
+                    <div class="image-note">
+                        <span class="note-dot" aria-hidden="true"></span>
+                        <span>Draw it. Try it.<span class="note-sub">Every line changes the puzzle.</span></span>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- <div class="ticker" aria-label="Game features">
+            <div class="ticker-inner wrap">
+                <span class="ticker-item"><span class="ticker-icon" aria-hidden="true"></span>Draw your solution</span>
+                <span class="ticker-item"><span class="ticker-icon" aria-hidden="true"></span>Play with physics</span>
+                <span class="ticker-item"><span class="ticker-icon" aria-hidden="true"></span>Experiment freely</span>
+                <span class="ticker-item"><span class="ticker-icon" aria-hidden="true"></span>Solve each puzzle</span>
+            </div>
+        </div>
+
+        <section class="section" id="about">
+            <div class="wrap">
+                <div class="section-heading">
+                    <p class="eyebrow">Your pencil is the controller</p>
+                    <h2>Think it through.<br>Then draw it out.</h2>
+                    <p>Each level gives you a simple goal: get the ball to the ring. How you get there is up to you.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">↗</div>
+                        <h3>Draw a way through</h3>
+                        <p>Sketch lines and shapes right into the play space to make your own route through the puzzle.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">◉</div>
+                        <h3>Change how things move</h3>
+                        <p>Different drawing colors and shapes interact with the ball and level in different ways.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">◎</div>
+                        <h3>Find your own solution</h3>
+                        <p>Experiment, adjust your drawing, and guide the ball into the target ring.</p>
+                    </article>
+                </div>
+            </div>
+        </section> -->
+
+        <section class="play-section">
+            <div class="play-panel wrap">
+                <div>
+                    <p class="eyebrow">How to play</p>
+                    <h2>Small changes.<br>Big momentum.</h2>
+                    <p>Choose a puzzle, take a look at the ball and its target, then use the drawing tools to create a route. The colors give your sketches different effects.</p>
+                    <a class="button" href="https://github.com/Wanner987/Drawing-Puzzle-Game" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="steps" aria-label="How to play in three steps">
+                    <div class="step">
+                        <span class="step-number">01</span>
+                        <span><strong>Pick a puzzle</strong><span>Find a level and spot the goal.</span></span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">02</span>
+                        <span><strong>Draw your idea</strong><span>Use lines and shapes to affect the ball.</span></span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">03</span>
+                        <span><strong>Watch it play out</strong><span>Try again with a new plan if you need to.</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section gallery" id="screenshots">
+            <div class="wrap">
+                <div class="section-heading">
+                    <p class="eyebrow">A peek at the puzzles</p>
+                    <h2>Every sketch is a new possibility.</h2>
+                    <p>Drawn paths, colorful interactions, and a ball that never quite moves the same way twice.</p>
+                </div>
+                <div class="gallery-grid">
+                    <figure class="gallery-card">
+                        <img src="Presentations/Demo3.png" alt="A gameplay puzzle with a hand-drawn curved path beside a U-shaped wall" loading="lazy">
+                        <figcaption class="gallery-caption">Shape the route and see where it leads.</figcaption>
+                    </figure>
+                    <div class="gallery-stack">
+                        <figure class="gallery-card">
+                            <img src="Presentations/Demo1.png" alt="A puzzle with a ball, target ring, and drawn circles that affect wall collisions" loading="lazy">
+                            <figcaption class="gallery-caption">Drawings interact with the level.</figcaption>
+                        </figure>
+                        <figure class="gallery-card">
+                            <img src="Presentations/Demo2.png" alt="The ball approaches a wall along a hand-drawn line" loading="lazy">
+                            <figcaption class="gallery-caption">Test a line. Try another.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner wrap">
+            <p>Drawing Puzzle — a small game about big ideas.</p>
+            <a class="footer-link" href="https://github.com/Wanner987/Drawing-Puzzle-Game" target="_blank" rel="noopener noreferrer">Built as an open project on GitHub ↗</a>
+        </div>
+    </footer>
+</body>
 </html>
